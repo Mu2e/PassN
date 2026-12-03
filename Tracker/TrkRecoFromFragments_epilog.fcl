@@ -7,9 +7,9 @@ physics.producers.EWMProducer: {
   cfoTag      : @erase
   cfoInstance : "CFO"
 }
-# Straw digis with waveforms for the Offline hit reconstruction. If the trigger paths are re-run in
-# the same job they use this makeSD too: the trigger's hit makers use the firmware fit and ignore
-# the waveforms, so the trigger decisions are unchanged
+# Straw digis with waveforms for the Offline hit reconstruction. Once mu2e-trig-config#208 renames the
+# trigger's unpacker to makeSD, trigger paths re-run in the same job use this makeSD too: the trigger's
+# hit makers use the firmware fit and ignore the waveforms, so the trigger decisions are unchanged
 physics.producers.makeSD: {
           module_type: StrawDigisFromArtdaqFragments
           saveWaveforms : true
@@ -20,10 +20,6 @@ physics.producers.makeSD: {
           addressing: "byMnid"
           onMissingRow: "skip"
       }
-
-services.RandomNumberGenerator   : { defaultEngineKind: "MixMaxRng" }
-services.SeedService                    : @local::automaticSeeds
-services.SeedService.baseSeed : 8
 
 physics.RecoPath: [
   makeSD,
