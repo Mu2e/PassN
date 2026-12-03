@@ -27,13 +27,12 @@ physics :
 {
   producers :
   {
-    EWMProducer :
-    {
-      module_type : EventHeaderFromCFOFragment
-      cfoTag      : "daq:CFO"
-      createEWM   : true
-      isSim       : false
-      diagLevel   : 0
+    # CFO decoding as in the trigger, selecting the fragments by instance name: the raw files carry
+    # them as daq:CFO (kpp, kpp_crv) or fragmentAggregator:CFO (kpp_trk)
+    EWMProducer : {
+      @table::TrigDAQProducers.EWMProducer
+      cfoTag      : @erase
+      cfoInstance : "CFO"
     }
     CrvDigi :
     {
