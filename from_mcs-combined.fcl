@@ -12,6 +12,8 @@ physics.analyzers.EventNtuple.trk.fits[0].options.fillMC : false
 physics.analyzers.EventNtuple.helices.fill : false
 #physics.producers.MergeKKLine.KalSeedCollections: [ "RegrowKL" ]
 physics.analyzers.EventNtuple.mc.fill : false
+# The EventHeader (event window tag) is made by the CFO decoder, EWMProducer
+physics.analyzers.EventNtuple.EventHeaderTag : "EWMProducer"
 
 physics.analyzers.EventNtuple.crv.fill : false
 

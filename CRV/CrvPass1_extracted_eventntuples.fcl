@@ -40,6 +40,8 @@ physics :
 
 #include "Production/JobConfig/common/epilog.fcl"
 physics.analyzers.EventNtuple.mc.fill : false
+# The EventHeader (event window tag) is made by the CFO decoder, EWMProducer
+physics.analyzers.EventNtuple.EventHeaderTag : "EWMProducer"
 physics.analyzers.EventNtuple.trk.fill : false
 physics.analyzers.EventNtuple.calo.fill : false
 physics.analyzers.EventNtuple.helices.fill : false
