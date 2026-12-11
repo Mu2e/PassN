@@ -38,8 +38,8 @@ physics: {
   end_paths :     [ EndPath ]
 }
 
-physics.producers.CrvRecoPulses.minPedestalDifference          : -3.0     //prevents smeared-out calibration plots for some channels
-physics.producers.CrvRecoPulses.maxPedestalDifference          :  3.0     //prevents smeared-out calibration plots for some channels
+physics.producers.CrvRecoPulses.minPedestalDifference          : -10000.0     //ignore pedestal DB value
+physics.producers.CrvRecoPulses.maxPedestalDifference          :  10000.0     //ignore pedestal DB value
 physics.producers.CrvRecoPulses.minAdjustedPedestalDifference  : -10000.0
 physics.producers.CrvRecoPulses.maxAdjustedPedestalDifference  :  10000.0
 physics.producers.CrvRecoPulses.maxPulseLength                 : 12       //only use single hit pulses for dark count calibration
@@ -53,10 +53,12 @@ physics.analyzers.CrvCalibration.tmpDBfileName                 : "calibrationExt
 
 services.TFileService.fileName     : "calibrationExtracted.root"
 services.GeometryService.inputFile : "Offline/Mu2eG4/geom/geom_common_extracted.txt"
-services.ProditionsService.crvStatus.useDb : false
-services.ProditionsService.crvCalib.useDb  : true
-services.DbService.verbose  : 0
-services.DbService.textFile : ["pedestalsExtracted.txt","Offline/CRVConditions/data/calibTime_extracted_default.txt"]  //need to use new pedestals and default timeoffsets
+services.ProditionsService.crvStatus.useDb      : false
+services.ProditionsService.crvCalib.useDb       : false
+services.ProditionsService.crvCalib.pedestal    : -1
+services.ProditionsService.crvCalib.pulseHeight : -1
+services.ProditionsService.crvCalib.pulseArea   : -1
+services.ProditionsService.crvCalib.timeOffset  :  0.0
 services.TimeTracker.printSummary : true
 services.scheduler.wantSummary    : true
 services.message.destinations.log.outputStatistics : true

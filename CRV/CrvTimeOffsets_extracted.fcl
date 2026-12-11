@@ -1,4 +1,5 @@
-#pass1 for data from CRV modules at Wideband
+#A script to plot time differences between different FPGAs of FEBs
+#to find the time offsets of all channels.
 
 #contact: R. Ehrlich
 
@@ -7,7 +8,7 @@
 #include "Offline/fcl/standardServices.fcl"
 #include "Offline/CRVResponse/fcl/prolog.fcl"
 
-process_name : Timing
+process_name : TimeOffsets
 
 services :
 {
