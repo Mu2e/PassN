@@ -5,7 +5,7 @@
 #include "Offline/fcl/standardServices.fcl"
 #include "Offline/CRVReco/fcl/prolog.fcl"
 
-process_name : calibrateWideband
+process_name : calibrateExtracted
 
 source :
 {
