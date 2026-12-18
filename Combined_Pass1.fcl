@@ -117,9 +117,5 @@ services.ProditionsService.eventTiming.useDb  : true
 # temporary calibrations
 #include "PassN/Tracker/trackercalibrations.fcl"
 
-# for now hard code KPP_reco purpose with most recent version
-services.DbService.purpose : "KPP_reco"
-services.DbService.version: ""
-# services.DbService.textFile : []
-# for now fall back to the nearest earlier IOV for runs without calibraitons
-services.DbService.nearestMatch : true
+# Uncomment to fall back to the nearest earlier IOV for runs without calibraitons
+#services.DbService.nearestMatch : true
