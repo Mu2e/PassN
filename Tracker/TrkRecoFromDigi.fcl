@@ -17,5 +17,3 @@ physics.trigger_paths : [ RecoPath ]
 
 # temporary calibrations
 #include "PassN/Tracker/trackercalibrations.fcl"
-services.DbService.purpose : "KPP_reco"
-services.DbService.version: ""
